@@ -1,0 +1,120 @@
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Didiii </title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #1e3c72, #2a5298);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 100px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+h1 {
+    font-size: 36px;
+}
+
+#text {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 150px;
+    padding: 0 20px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #2a5298;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 20px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Didiii... 💔</h1>
+    <div id="text"></div>
+
+    <button onclick="mulai()">Aku mau kamu baca ini...</button>
+
+    <div id="response"></div>
+</div>
+
+<script>
+const pesan = [
+"Didiii...",
+"",
+"Aku mau minta maaf ya buat kemarin...",
+"",
+"Aku bener-bener bukan mager buat ke kamu...",
+"Aku pengen ketemu kamu...",
+"Tapi waktu itu aku lagi nggak ada bensin buat ke Kesana...",
+"",
+"Dan semalam juga aku dijemput, bukan berangkat sendiri...",
+"Jadi aku nggak bisa ke kamu seperti yang kamu harapkan...",
+"",
+"Aku sadar itu mungkin bikin kamu kecewa...",
+"Dan aku minta maaf ya...",
+"",
+"Aku nggak ada niat buat ngabaikan kamu...",
+"",
+"Aku harap kamu bisa ngerti dan ngga salah paham...",
+"",
+"Dan kalau boleh jujur...",
+"Aku berharap kamu buka blok WA aku lagi...",
+"",
+"Aku masih pengen komunikasi sama kamu... 💙"
+];
+
+function mulai() {
+    let i = 0;
+    let area = document.getElementById("text");
+    area.innerHTML = "";
+
+    function ketikBaris() {
+        if (i < pesan.length) {
+            area.innerHTML += pesan[i] + "<br><br>";
+            i++;
+            setTimeout(ketikBaris, 1200);
+        } else {
+            tampilRespon();
+        }
+    }
+
+    ketikBaris();
+}
+
+function tampilRespon() {
+    let res = document.getElementById("response");
+    res.style.display = "block";
+    res.innerHTML = "Kalau kamu masih di sini... makasih ya 💙";
+}
+</script>
+
+</body>
+</html>
